@@ -69,4 +69,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/docker-cicd-lab5:latest
+          tags: 123zza/docker-cicd-lab5:latest
