@@ -38,7 +38,8 @@ jobs:
         run: |
           docker run -d --name lab5 -p 127.0.0.1:4000:4000 docker-cicd-lab5:ci
           trap 'docker rm -f lab5 >/dev/null' EXIT
-          body=$(curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:4000/)
+          body=$(curl --fail --silent --show-error --max-time 3 --retry 10 \
+            --retry-all-errors --retry-delay 1 http://127.0.0.1:4000/)
           printf 'Response: %s\n' "$body"
           test "$body" = 'Hello World'
 
